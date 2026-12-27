@@ -1,0 +1,53 @@
+{
+  "rows": 41188,
+  "train_rows": 32950,
+  "test_rows": 8238,
+  "positive_rate": 0.11265417111780131,
+  "cv": {
+    "dummy": {
+      "mean": 0.11265553869499241,
+      "std": 7.433959765654282e-05,
+      "roc_auc_mean": 0.5
+    },
+    "logreg": {
+      "mean": 0.44970433407304844,
+      "std": 0.010127774196541263,
+      "roc_auc_mean": 0.7889694656702695
+    },
+    "hist_gb": {
+      "mean": 0.463785803010399,
+      "std": 0.013188860281347171,
+      "roc_auc_mean": 0.7973500734475237
+    }
+  },
+  "chosen_model": "hist_gb",
+  "selection_rule": "simplest model unless a complex one beats it by more than one fold std",
+  "threshold": 0.14,
+  "oof_cost_at_threshold": 86370.0,
+  "test": {
+    "pr_auc": 0.49517733120468055,
+    "at_0.5": {
+      "threshold": 0.5,
+      "precision": 0.6857923497267759,
+      "recall": 0.2704741379310345,
+      "true_positives": 251,
+      "false_positives": 115,
+      "false_negatives": 677,
+      "true_negatives": 7195,
+      "calls": 366,
+      "total_cost": 28910.0
+    },
+    "at_threshold": {
+      "threshold": 0.14,
+      "precision": 0.440844009042954,
+      "recall": 0.6303879310344828,
+      "true_positives": 585,
+      "false_positives": 742,
+      "false_negatives": 343,
+      "true_negatives": 6568,
+      "calls": 1327,
+      "total_cost": 20355.0
+    }
+  },
+  "final_run_id": "ffc099e5c24f4c45a81c119cef71071e"
+}

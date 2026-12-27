@@ -1,0 +1,16 @@
+# Pinned to the versions this project was trained and tested with:
+# Python 3.10.12, Linux, 1 vCPU. tomli is needed because 3.10 has no tomllib.
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.15.3
+joblib==1.6.0
+mlflow==3.18.1
+pytest==9.2.0
+httpx==0.29.0
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
+tomli==2.5.0
+streamlit==1.65.0
+requests==2.34.2

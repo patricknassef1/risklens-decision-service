@@ -1,0 +1,27 @@
+name: Container service check
+on: [push, workflow_dispatch]
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t risklens-service .
+      - name: Check service health
+        run: |
+          docker run -d --name risklens-check -p 8000:8000 risklens-service
+          python - <<'PY'
+          import time, urllib.request
+          for attempt in range(60):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3) as response:
+                      print('Health:', response.status, response.read().decode())
+                      break
+              except OSError:
+                  time.sleep(2)
+          else:
+              raise RuntimeError('Service did not start')
+          PY
+      - name: Container output
+        if: always()
+        run: docker logs risklens-check

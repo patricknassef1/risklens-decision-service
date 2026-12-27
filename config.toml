@@ -1,0 +1,59 @@
+# RiskLens: every tunable value and every path lives here. Paths are relative to the project root.
+
+[paths]
+raw_data = 'data/bank-additional-full.csv'
+model = 'models/risklens_model.joblib'
+metrics = 'reports/metrics.json'
+prediction_log = 'logs/predictions.jsonl'
+
+[data]
+seed = 42
+test_size = 0.2
+target = 'y'
+# duration is only known after the call and decides the target, so it is dropped (SCOPING.md section 2)
+drop_columns = ['duration']
+positive_label = 'yes'
+
+[cv]
+n_splits = 5
+shuffle = true
+random_state = 42
+
+[costs]
+# Illustrative, not the bank's real numbers (SCOPING.md section 3)
+call_cost = 5.0
+missed_subscriber_cost = 40.0
+threshold_grid_start = 0.01
+threshold_grid_stop = 0.99
+threshold_grid_steps = 99
+
+[models.logreg]
+max_iter = 1000
+C = 1.0
+
+[models.hist_gb]
+max_depth = 6
+learning_rate = 0.08
+max_iter = 200
+random_state = 42
+
+[mlflow]
+experiment_name = 'risklens-decision-service'
+tracking_uri = 'sqlite:///mlflow.db'
+
+[features]
+numeric = ['age', 'campaign', 'pdays', 'previous', 'emp.var.rate', 'cons.price.idx',
+           'cons.conf.idx', 'euribor3m', 'nr.employed']
+categorical = ['job', 'marital', 'education', 'default', 'housing', 'loan', 'contact',
+               'month', 'day_of_week', 'poutcome']
+
+[ranges]
+# Bounds for the API schema and the demo form, taken from the training data
+age_min = 17
+age_max = 98
+campaign_min = 1
+campaign_max = 56
+pdays_min = 0
+pdays_max = 999
+previous_min = 0
+previous_max = 7

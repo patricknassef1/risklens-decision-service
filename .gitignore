@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+mlruns/
+mlflow.db
+.env
+data/*.csv
+logs/
+.streamlit/secrets.toml
