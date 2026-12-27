@@ -34,3 +34,11 @@ docker run --rm -p 8000:8000 risklens-service
 ```
 
 Container execution evidence is pending. See [monitoring](MONITORING.md) for drift checks and the retraining checklist. The cost assumptions are illustrative, and the historical data limits generalisation.
+
+## Published evidence
+
+- [Public repository](https://github.com/patricknassef1/risklens-decision-service)
+- [Live Streamlit demo](https://risklens-decision-service.streamlit.app/)
+- [Successful container build and health check](https://github.com/patricknassef1/risklens-decision-service/actions/runs/52143311604)
+
+The live demo returned a 4.8% probability and SKIP for the default example. The container check built the image and confirmed the health endpoint. A personal recorded walkthrough is still required.

@@ -23,7 +23,7 @@ future performance.
 The API validates inputs and the demo presents the same decision rule. The
 prediction log and drift check support human review. The drift experiment in
 MONITORING.md is simulated. Review recent labelled performance and call volume
-before retraining. A public demo and container execution evidence remain pending.
+before retraining. The [public demo](https://risklens-decision-service.streamlit.app/) returned a prediction. The [container build and health check](https://github.com/patricknassef1/risklens-decision-service/actions/runs/52143311604) passed.
 
 ## Defense prompts
 Explain why duration was excluded, why PR-AUC was used, how the cost threshold
