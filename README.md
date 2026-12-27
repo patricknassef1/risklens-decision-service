@@ -33,7 +33,7 @@ docker build -t risklens-service .
 docker run --rm -p 8000:8000 risklens-service
 ```
 
-Container execution evidence is pending. See [monitoring](MONITORING.md) for drift checks and the retraining checklist. The cost assumptions are illustrative, and the historical data limits generalisation.
+The hosted container check passed. See Published evidence. See [monitoring](MONITORING.md) for drift checks and the retraining checklist. The cost assumptions are illustrative, and the historical data limits generalisation.
 
 ## Published evidence
 
